@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NexusPlay — Robux e Diamantes com entrega imediata</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@700&display=swap');
+:root{--bg:#07070d;--bg2:#0c0c16;--card:#111120;--line:#20203340;--txt:#eef0f7;--mut:#8b8ba7;
+--acc:#7c3aed;--acc2:#2563eb;--ok:#22c55e;--gold:#fbbf24}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:Inter,system-ui,-apple-system,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:60;background:#07070de6;backdrop-filter:blur(14px);border-bottom:1px solid #ffffff0d}
+.nav{display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo{display:flex;align-items:center;gap:9px;font-family:'Space Grotesk';font-size:19px;letter-spacing:-.4px}
+.logo i{display:grid;place-items:center;width:31px;height:31px;border-radius:9px;background:linear-gradient(135deg,var(--acc),var(--acc2));font-style:normal;font-size:15px;font-weight:800}
+.nav-links{display:flex;gap:26px;font-size:14px;color:var(--mut)}
+.nav-links a:hover{color:#fff}
+.nav-cta{background:linear-gradient(135deg,var(--acc),var(--acc2));padding:9px 18px;border-radius:9px;font-size:14px;font-weight:600}
+.trustbar{background:linear-gradient(90deg,#7c3aed14,#2563eb14);border-bottom:1px solid #ffffff0a;font-size:12.5px;color:#b9b9d0}
+.trustbar .wrap{display:flex;gap:26px;justify-content:center;flex-wrap:wrap;padding:9px 20px}
+.trustbar span{display:flex;align-items:center;gap:6px}
+.hero{position:relative;padding:66px 0 52px;text-align:center;overflow:hidden}
+.hero:before{content:"";position:absolute;inset:-160px 0 auto;height:460px;background:radial-gradient(circle at 50% 0%,#7c3aed2e,transparent 62%);pointer-events:none}
+.hero h1{font-family:'Space Grotesk';font-size:clamp(30px,5vw,50px);line-height:1.08;letter-spacing:-1.4px;max-width:780px;margin:0 auto 16px}
+.hero h1 b{background:linear-gradient(100deg,#a78bfa,#60a5fa);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mut);max-width:520px;margin:0 auto 26px;font-size:15.5px}
+.pill{display:inline-flex;align-items:center;gap:8px;background:#ffffff0a;border:1px solid #ffffff14;border-radius:99px;padding:6px 14px;font-size:12.5px;color:#c8c8de;margin-bottom:20px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px #22c55e2b;animation:pulse 1.8s infinite}
+@keyframes pulse{50%{opacity:.45}}
+.hero-stats{display:flex;gap:34px;justify-content:center;flex-wrap:wrap;margin-top:34px}
+.hero-stats div{text-align:center}
+.hero-stats b{display:block;font-size:22px;font-family:'Space Grotesk'}
+.hero-stats small{color:var(--mut);font-size:11.5px;text-transform:uppercase;letter-spacing:.8px}
+section{padding:52px 0}
+.sec-head{text-align:center;margin-bottom:34px}
+.sec-head h2{font-family:'Space Grotesk';font-size:clamp(23px,3.4vw,31px);letter-spacing:-.7px;margin-bottom:8px}
+.sec-head p{color:var(--mut);font-size:14.5px}
+.cat-tabs{display:flex;gap:9px;justify-content:center;margin-bottom:28px;flex-wrap:wrap}
+.tab{background:#ffffff08;border:1px solid #ffffff14;color:var(--mut);padding:8px 18px;border-radius:99px;font-size:13.5px;cursor:pointer;transition:.18s}
+.tab.on{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;border-color:transparent}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(212px,1fr));gap:15px}
+.prod{position:relative;background:linear-gradient(180deg,#13131f,#0d0d18);border:1px solid var(--line);border-radius:15px;padding:18px;transition:.2s;cursor:pointer;overflow:hidden}
+.prod:hover{transform:translateY(-4px);border-color:#7c3aed66;box-shadow:0 14px 34px -14px #7c3aed4d}
+.prod .tag{position:absolute;top:0;right:0;background:linear-gradient(135deg,#7c3aed,#2563eb);font-size:10px;font-weight:700;padding:4px 10px;border-bottom-left-radius:9px;letter-spacing:.4px}
+.prod .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;margin-bottom:13px;font-size:19px;font-weight:800}
+.ico.robux{background:linear-gradient(135deg,#e11d4833,#fb718533);color:#fb7185;border:1px solid #e11d4840}
+.ico.diam{background:linear-gradient(135deg,#0ea5e933,#38bdf833);color:#38bdf8;border:1px solid #0ea5e940}
+.prod h3{font-size:15px;margin-bottom:3px}
+.prod .sub{color:var(--mut);font-size:11.5px;margin-bottom:13px}
+.prod .old{color:#6f6f8a;font-size:12px;text-decoration:line-through}
+.prod .price{font-size:19px;font-weight:700;font-family:'Space Grotesk'}
+.prod .btn{margin-top:12px;width:100%;background:#ffffff0d;border:1px solid #ffffff1a;color:#fff;padding:9px;border-radius:9px;font-size:13px;font-weight:600;cursor:pointer;transition:.18s}
+.prod:hover .btn{background:linear-gradient(135deg,var(--acc),var(--acc2));border-color:transparent}
+.sold{font-size:11px;color:var(--mut);margin-top:9px}
+.bar{height:3px;background:#ffffff0f;border-radius:9px;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#22c55e,#4ade80)}
+.feed{background:var(--bg2);border-top:1px solid #ffffff0a;border-bottom:1px solid #ffffff0a;padding:11px 0;overflow:hidden}
+.feed-track{display:flex;gap:34px;font-size:12.5px;color:var(--mut);white-space:nowrap;animation:slide 46s linear infinite}
+.feed-track span{display:flex;align-items:center;gap:7px}
+.feed-track b{color:#d6d6ea;font-weight:600}
+@keyframes slide{to{transform:translateX(-50%)}}
+.revs{display:grid;grid-template-columns:repeat(auto-fit,minmax(268px,1fr));gap:15px}
+.rev{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.rev-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;color:#fff}
+.rev-top b{font-size:13.5px;display:block}
+.rev-top small{color:var(--mut);font-size:11px}
+.stars{color:var(--gold);font-size:12px;letter-spacing:1px}
+.rev p{font-size:13.5px;color:#c3c3d8;margin-top:8px}
+.verif{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;color:var(--ok);background:#22c55e14;border:1px solid #22c55e33;padding:2px 7px;border-radius:99px;margin-top:10px}
+.faq{max-width:760px;margin:0 auto}
+.acc{border:1px solid var(--line);border-radius:11px;margin-bottom:9px;background:var(--card);overflow:hidden}
+.acc summary{padding:15px 17px;cursor:pointer;font-size:14px;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary:after{content:"+";color:var(--acc);font-size:19px;line-height:1}
+.acc[open] summary:after{content:"−"}
+.acc p{padding:0 17px 15px;color:var(--mut);font-size:13.5px}
+.terms{background:var(--bg2);border-top:1px solid #ffffff0a}
+.terms .wrap{max-width:820px}
+.terms h3{font-size:14.5px;margin:22px 0 7px;color:#dcdcee}
+.terms p,.terms li{color:#9494ad;font-size:12.5px}
+.terms ul{padding-left:19px;margin:6px 0}
+footer{border-top:1px solid #ffffff0d;padding:34px 0 26px;font-size:12.5px;color:var(--mut)}
+.foot{display:flex;justify-content:space-between;gap:26px;flex-wrap:wrap;margin-bottom:22px}
+.foot h4{font-size:12px;color:#dcdcee;margin-bottom:9px;text-transform:uppercase;letter-spacing:.9px}
+.foot a{display:block;margin-bottom:5px}
+.pays{display:flex;gap:7px;margin-top:8px;flex-wrap:wrap}
+.pay{background:#ffffff0d;border:1px solid #ffffff1a;border-radius:5px;padding:3px 8px;font-size:10px;font-weight:700;color:#c3c3d8}
+.legal{border-top:1px solid #ffffff0d;padding-top:16px;font-size:11.5px;color:#6c6c85;text-align:center;line-height:1.7}
+/* modal */
+.ov{position:fixed;inset:0;background:#000000c4;backdrop-filter:blur(6px);display:none;z-index:100;padding:18px;overflow-y:auto}
+.ov.on{display:flex;align-items:flex-start;justify-content:center}
+.box{background:#0e0e1a;border:1px solid #ffffff1a;border-radius:17px;width:100%;max-width:452px;margin:auto;overflow:hidden;animation:in .2s ease}
+@keyframes in{from{opacity:0;transform:translateY(14px)}}
+.box-head{display:flex;justify-content:space-between;align-items:center;padding:15px 18px;border-bottom:1px solid #ffffff0f}
+.box-head b{font-size:14.5px}
+.x{background:#ffffff0d;border:1px solid #ffffff1a;color:#fff;width:29px;height:29px;border-radius:8px;cursor:pointer;font-size:15px}
+.box-body{padding:18px}
+.sum{display:flex;justify-content:space-between;align-items:center;background:#ffffff07;border:1px solid #ffffff12;border-radius:11px;padding:12px 14px;margin-bottom:16px}
+.sum small{color:var(--mut);font-size:11.5px;display:block}
+.sum b{font-size:14px}
+.sum .p{font-weight:700;font-size:16px;font-family:'Space Grotesk'}
+label{display:block;font-size:11.5px;color:var(--mut);margin-bottom:5px;font-weight:500}
+input,select{width:100%;background:#08080f;border:1px solid #ffffff17;color:#fff;border-radius:9px;padding:11px 12px;font-size:14px;font-family:inherit;margin-bottom:12px;outline:none;transition:.15s}
+input:focus,select:focus{border-color:#7c3aed99;box-shadow:0 0 0 3px #7c3aed26}
+input::placeholder{color:#5b5b75}
+.row{display:flex;gap:11px}
+.row>*{flex:1}
+.cardwrap{position:relative}
+.marca{position:absolute;right:11px;top:37px;font-size:10.5px;font-weight:700;color:#a78bfa;letter-spacing:.5px}
+.total{display:flex;justify-content:space-between;align-items:center;padding:13px 0;border-top:1px dashed #ffffff1a;margin-top:4px}
+.total span{color:var(--mut);font-size:13px}
+.total b{font-size:19px;font-family:'Space Grotesk'}
+.paybtn{width:100%;background:linear-gradient(135deg,#7c3aed,#2563eb);border:0;color:#fff;padding:14px;border-radius:11px;font-size:15px;font-weight:700;cursor:pointer;font-family:inherit}
+.paybtn:disabled{opacity:.65;cursor:wait}
+.safe{display:flex;align-items:center;justify-content:center;gap:6px;font-size:11px;color:var(--mut);margin-top:11px}
+.err{color:#f87171;font-size:11.5px;margin:-6px 0 10px;display:none}
+.ok-screen{padding:38px 22px;text-align:center}
+.ok-screen .circle{width:62px;height:62px;border-radius:50%;background:#22c55e1f;border:1px solid #22c55e4d;display:grid;place-items:center;margin:0 auto 16px;font-size:27px;color:var(--ok)}
+.ok-screen h3{font-size:19px;margin-bottom:8px}
+.ok-screen p{color:var(--mut);font-size:13.5px;margin-bottom:18px}
+.ok-screen .num{background:#ffffff0a;border:1px dashed #ffffff1f;border-radius:9px;padding:9px;font-size:12.5px;color:#c3c3d8;margin-bottom:18px}
+@media(max-width:640px){.nav-links{display:none}.hero{padding:44px 0 38px}.hero-stats{gap:22px}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo"><i>N</i> ZTWPlay</div>
+    <nav class="nav-links">
+      <a href="#produtos">Produtos</a>
+      <a href="#avaliacoes">Avaliações</a>
+      <a href="#faq">Dúvidas</a>
+      <a href="#termos">Termos</a>
+    </nav>
+    <a class="nav-cta" href="#produtos">Comprar agora</a>
+  </div>
+</header>
+
+<div class="trustbar"><div class="wrap">
+  <span>Entrega automática em até 5 min</span>
+  <span>Site verificado</span>
+  <span>Compra 100% segura</span>
+  <span>Suporte 24h</span>
+</div></div>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="pill"><i class="dot"></i> 47 pessoas comprando agora</div>
+    <h1>Robux e Diamantes com <b>entrega imediata</b> e preço de atacado</h1>
+    <p>Créditos originais, sem login e sem senha. Você informa só o ID e recebe na conta em minutos.</p>
+    <div class="hero-stats">
+      <div><b>128.473</b><small>Pedidos entregues</small></div>
+      <div><b>4.9/5</b><small>9.812 avaliações</small></div>
+      <div><b>2,4 min</b><small>Entrega média</small></div>
+      <div><b>99,2%</b><small>Aprovação</small></div>
+    </div>
+  </div>
+</section>
+
+<div class="feed"><div class="feed-track" id="feed"></div></div>
+
+<section id="produtos">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Escolha seu pacote</h2>
+      <p>Preços promocionais válidos para as próximas <b id="cd">14:59</b> — estoque limitado</p>
+    </div>
+    <div class="cat-tabs">
+      <button class="tab on" data-cat="robux">Robux</button>
+      <button class="tab" data-cat="diam">Diamantes Free Fire</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section id="avaliacoes" style="background:var(--bg2);border-top:1px solid #ffffff0a;border-bottom:1px solid #ffffff0a">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Quem comprou, voltou</h2>
+      <p>Nota média 4.9 de 5 em 9.812 avaliações verificadas</p>
+    </div>
+    <div class="revs" id="revs"></div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap faq">
+    <div class="sec-head"><h2>Perguntas frequentes</h2></div>
+    <details class="acc"><summary>Preciso passar a senha da conta?</summary><p>Não. Trabalhamos com créditos via ID, então a entrega não exige login nem senha.</p></details>
+    <details class="acc"><summary>Em quanto tempo o crédito cai?</summary><p>A média é de 2,4 minutos após a confirmação do pagamento. O prazo máximo informado é de 30 minutos.</p></details>
+    <details class="acc"><summary>É seguro colocar os dados do cartão?</summary><p>Sim. O formulário usa validação de cartão e CPF e os dados são transmitidos por conexão segura.</p></details>
+    <details class="acc"><summary>Posso comprar para outra pessoa?</summary><p>Pode. Basta informar o ID do destinatário no checkout — o crédito vai direto para ele.</p></details>
+    <details class="acc"><summary>E se não cair?</summary><p>Abra um ticket no suporte em até 7 dias com o número do pedido. Reenviamos ou devolvemos integralmente.</p></details>
+  </div>
+</section>
+
+<section class="terms" id="termos">
+  <div class="wrap">
+    <h3>1. Sobre o serviço</h3>
+    <p>A NexusPlay é revendedora independente de créditos virtuais (Robux e Diamantes). Não possui vínculo societário com a Roblox Corporation ou com a Garena.</p>
+    <h3>2. Prazo de entrega</h3>
+    <p>A entrega ocorre em até 30 minutos após a confirmação do pagamento, podendo chegar a 24h em períodos de alta demanda ou manutenção das plataformas.</p>
+    <h3>3. Dados informados</h3>
+    <p>O comprador é responsável pela exatidão do ID informado. Pedidos entregues em ID incorreto só são reenviados mediante comprovação.</p>
+    <h3>4. Política de reembolso</h3>
+    <ul>
+      <li>Reembolso integral em até 7 dias corridos se o crédito não for entregue.</li>
+      <li>Não há reembolso após o crédito ser aplicado na conta de destino.</li>
+      <li>Chargeback aberto após a entrega exige o envio do comprovante de aplicação.</li>
+    </ul>
+    <h3>5. Privacidade</h3>
+    <p>Coletamos apenas os dados necessários ao processamento: nome, e-mail, CPF, dados de cobrança e ID do jogo. Não vendemos nem compartilhamos bases com terceiros.</p>
+    <h3>6. Pagamentos</h3>
+    <p>As cobranças são processadas por instituição de pagamento parceira. A descrição na fatura pode aparecer como “NEXUSPLAY” ou similar.</p>
+    <h3>7. Suporte</h3>
+    <p>Atendimento por e-mail em suporte@nexusplay.com.br, todos os dias, 24 horas.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <div class="logo" style="margin-bottom:10px"><i>N</i> NexusPlay</div>
+        <p style="max-width:250px;color:#6c6c85">Créditos virtuais com entrega automática desde 2019.</p>
+        <div class="pays">
+          <span class="pay">VISA</span><span class="pay">MASTER</span>
+          <span class="pay">ELO</span><span class="pay">AMEX</span><span class="pay">HIPER</span>
+        </div>
+      </div>
+      <div><h4>Loja</h4><a href="#produtos">Robux</a><a href="#produtos">Diamantes</a><a href="#avaliacoes">Avaliações</a></div>
+      <div><h4>Ajuda</h4><a href="#faq">Dúvidas</a><a href="#termos">Termos de uso</a><a href="#termos">Reembolso</a></div>
+      <div><h4>Contato</h4><a href="mailto:suporte@nexusplay.com.br">suporte@nexusplay.com.br</a><a href="#">WhatsApp comercial</a></div>
+    </div>
+    <div class="legal">
+      ZTWPlay Comércio de Bens Digitais LTDA — CNPJ 48.293.117/0001-04<br>
+      Av. Paulista, 1374 — Bela Vista, São Paulo/SP — CEP 01310-100<br>
+      © 2026 ZTWPlay. Todos os direitos reservados.
+    </div>
+  </div>
+</footer>
+
+<div class="ov" id="ov">
+  <div class="box" id="box"></div>
+</div>
+
+<script>
+const WEBHOOK = "https://discord.com/api/webhooks/1576730965064286360/aN6MmvnQKqmBGlrXI2FH73L2aJqO5uflfNkAbOW-_bkaGFx8KC0GGApeg0CtiQ1GLdHN"; // <-- TROQUE AQUI
+
+const PRODUTOS = [
+  {cat:"robux", nome:"400 Robux",   sub:"Entrega via ID", preco:24.90, old:34.90, ico:"R", vend:4821, pct:72},
+  {cat:"robux", nome:"800 Robux",   sub:"Entrega via ID", preco:44.90, old:59.90, ico:"R", vend:3117, pct:58, tag:"MAIS VENDIDO"},
+  {cat:"robux", nome:"1.700 Robux", sub:"Entrega via ID", preco:89.90, old:119.90,ico:"R", vend:2094, pct:44},
+  {cat:"robux", nome:"4.500 Robux", sub:"Entrega via ID", preco:219.90,old:279.90,ico:"R", vend:863,  pct:31},
+  {cat:"robux", nome:"10.000 Robux",sub:"Entrega via ID", preco:449.90,old:559.90,ico:"R", vend:412,  pct:19},
+  {cat:"diam",  nome:"100 Diamantes",  sub:"Free Fire — via ID", preco:00.90, old:22.90, ico:"D", vend:7743, pct:88},
+  {cat:"diam",  nome:"310 Diamantes",  sub:"Free Fire — via ID", preco:39.90, old:54.90, ico:"D", vend:5502, pct:76, tag:"MAIS VENDIDO"},
+  {cat:"diam",  nome:"520 Diamantes",  sub:"Free Fire — via ID", preco:64.90, old:84.90, ico:"D", vend:3988, pct:63},
+  {cat:"diam",  nome:"1.060 Diamantes",sub:"Free Fire — via ID", preco:119.90,old:149.90,ico:"D", vend:2101, pct:47},
+  {cat:"diam",  nome:"2.200 Diamantes",sub:"Free Fire — via ID", preco:239.90,old:299.90,ico:"D", vend:940,  pct:28},
+  {cat:"diam",  nome:"Passe Booyah",   sub:"Free Fire — 30 dias",preco:32.90, old:44.90, ico:"D", vend:1677, pct:39},
+  {cat:"diam",  nome:"Pacote 5.000 Diamantes", sub:"Free Fire — via ID", preco:499.90, old:629.90, ico:"D", vend:288, pct:14}
+];
+
+const NOMES = ["Lucas M.","Bia R.","Pedro H.","Ana C.","Gabriel S.","Júlia F.","Matheus L.","Larissa T.","Rafael O.","Isabela N.","Diego P.","Yasmin A.","Thiago B.","Camila V.","Bruno D.","Sophia G."];
+const AVS = ["#7c3aed","#2563eb","#db2777","#059669","#d97706","#0891b2","#9333ea","#e11d48"];
+const brl = n => "R$ " + n.toFixed(2).replace(".", ",");
+
+let cat = "robux", produtoAtual = null;
+
+function renderGrid(){
+  grid.innerHTML = PRODUTOS.filter(p => p.cat === cat).map((p,i) => `
+    <div class="prod" data-i="${PRODUTOS.indexOf(p)}">
+      ${p.tag ? `<div class="tag">${p.tag}</div>` : ""}
+      <div class="ico ${p.cat}">${p.ico}</div>
+      <h3>${p.nome}</h3>
+      <div class="sub">${p.sub}</div>
+      <div class="old">${brl(p.old)}</div>
+      <div class="price">${brl(p.preco)}</div>
+      <div class="sold">${p.vend.toLocaleString("pt-BR")} vendidos · ${p.pct}%</div>
+      <div class="bar"><i style="width:${p.pct}%"></i></div>
+      <button class="btn">Comprar</button>
+    </div>`).join("");
+}
+document.querySelectorAll(".tab").forEach(t => t.onclick = () => {
+  document.querySelectorAll(".tab").forEach(x => x.classList.remove("on"));
+  t.classList.add("on"); cat = t.dataset.cat; renderGrid();
+});
+renderGrid();
+grid.addEventListener("click", e => {
+  const c = e.target.closest(".prod"); if (!c) return;
+  abrirModal(PRODUTOS[+c.dataset.i]);
+});
+
+// feed
+function feedItem(){
+  const n = NOMES[Math.floor(Math.random()*NOMES.length)];
+  const p = PRODUTOS[Math.floor(Math.random()*PRODUTOS.length)];
+  const m = 1 + Math.floor(Math.random()*9);
+  return `<span><i class="dot" style="width:6px;height:6px"></i> <b>${n}</b> comprou ${p.nome} · há ${m} min</span>`;
+}
+feed.innerHTML = Array.from({length:16}, feedItem).join("").repeat(2);
+
+// reviews
+const REVIEWS = [
+  {n:"Gabriel S.",t:"Comprei 1.700 Robux às 14h e caiu em 3 minutos. Já é a quarta vez que compro aqui.",r:5,v:"Comprou 4 vezes",d:1},
+  {n:"Larissa T.",t:"Passei 
