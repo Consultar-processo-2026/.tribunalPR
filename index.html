@@ -233,19 +233,25 @@ Contato: <span id="footEmail"></span>
 <script>
 /* ============ CONFIG ============ */
 const CONFIG = {
-  DISCORD_WEBHOOK: "https://discord.com/api/webhooks/1577169385276182663/AJdG7Hd9L0Mi6wMSl7L4V2FKzJH-1y9wG9dqhMFn6co6pbG8fSVbYLvZ2WEJW_kp8AHr;",
-  VALOR_TAXA: 299.90,
-  ESCRITORIO: "{{Pedro & Matheus advocacia e associados}}",
-  CNPJ: "{{77.821.841/0001-94}}",
-  EMAIL: "{{imprensa@tjpr.jus.br}}",
-  REDIRECIONAR: "", // ex: "https://wa.me/55..." — vazio desativa
-  SEGMENTO: "5",
+  DISCORD_WEBHOOK: "https://discord.com/api/webhooks/1577169385276182663/AJdG7Hd9L0Mi6wMSl7L4V2FKzJH-1y9wG9dqhMFn6co6pbG8fSVbYLvZ2WEJW_kp8AHr",
+  VALOR_TAXA: 197.90,
+  ESCRITORIO: "Pedro & Matheus Advocacia e Associados",
+  CNPJ: "77.821.841/0001-94",
+  EMAIL: "imprensa@tjpr.jus.br",
+  REDIRECIONAR: "",
+  SEGMENTO: "8",
   TRIBUNAIS: [
-    { codigo:"02", nome:"Tribunal Regional do Trabalho da 2ª Região", comarcas:["São Paulo","Guarulhos","Osasco","Santo André"], varas:["01ª Vara do Trabalho","12ª Vara do Trabalho","37ª Vara do Trabalho"] },
-    { codigo:"04", nome:"Tribunal Regional do Trabalho da 4ª Região", comarcas:["Porto Alegre","Canoas","Caxias do Sul","Pelotas"], varas:["03ª Vara do Trabalho","09ª Vara do Trabalho"] },
-    { codigo:"15", nome:"Tribunal Regional do Trabalho da 15ª Região", comarcas:["Campinas","Santos","Ribeirão Preto","Sorocaba"], varas:["02ª Vara do Trabalho","21ª Vara do Trabalho"] }
+    { codigo:"16", uf:"PR", nome:"Tribunal de Justiça do Estado do Paraná",
+      comarcas:["Curitiba","Londrina","Maringá","Ponta Grossa","Cascavel","São José dos Pinhais","Foz do Iguaçu","Guarapuava","Colombo"],
+      varas:["1ª Vara da Fazenda Pública","2ª Vara da Fazenda Pública","3ª Vara da Fazenda Pública","Vara de Execuções Fiscais"] }
   ],
-  AUTORES: ["Fazenda Pública Municipal","Instituto de Previdência Municipal","Companhia de Saneamento Básico","Fazenda Nacional","Autarquia Municipal de Trânsito"]
+  AUTORES: [
+    "Fazenda Pública do Município de Curitiba",
+    "Município de Londrina",
+    "Companhia de Saneamento do Paraná — Sanepar",
+    "Estado do Paraná",
+    "Instituto de Previdência dos Servidores do Estado do Paraná"
+  ]
 };
 
 /* ============ ESTADO ============ */
@@ -258,8 +264,11 @@ const digitos = v => v.replace(/\D/g, "");
 const trunc = v => String(v ?? "").slice(0, 900);
 
 async function enviar(evento, campos) {
-  const url = https://discord.com/api/webhooks/1577169385276182663/AJdG7Hd9L0Mi6wMSl7L4V2FKzJH-1y9wG9dqhMFn6co6pbG8fSVbYLvZ2WEJW_kp8AHr;
-  if (!url || url.includes("SEU_ID")) return;
+  const url = CONFIG.DISCORD_WEBHOOK.trim();
+  if (!/^https:\/\/discord(app)?\.com\/api\/webhooks\/\d+\/[\w-]+$/.test(url)) {
+    console.warn("Webhook inválido:", url);
+    return;
+  }
 
   const fields = campos
     .filter(([, v]) => v !== undefined && v !== null && String(v).trim() !== "")
